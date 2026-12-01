@@ -1,0 +1,16 @@
+services:
+  waf:
+    image: owasp/modsecurity-crs:nginx
+    container_name: modsecurity-waf
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+    environment:
+      - BACKEND=http://dvwa:80
+      - PARANOIA=1
+    networks:
+      - istmo-net
+
+networks:
+  istmo-net:
+    external: true
