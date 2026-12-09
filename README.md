@@ -33,7 +33,6 @@ docker restart docker03-wazuh-wazuh.manager-1
 
 | Documento | Contenido |
 |---|---|
-| [`docs/entregables-reto1.md`](./docs/entregables-reto1.md) | Índice de entregables y su estado |
 | [`docs/ficha-reto1.md`](./docs/ficha-reto1.md) | Pregunta esencial, alcance y RACI |
 | [`docs/diagrama-red-criticidad.md`](./docs/diagrama-red-criticidad.md) | Diagrama de red y matriz de criticidad |
 | [`docs/configuracion-reglas.md`](./docs/configuracion-reglas.md) | Estructura del repo, reglas y respuesta activa |
