@@ -7,7 +7,7 @@
 
 Examen final EID1067 — Técnicas de Seguridad Informática I.
 
-Laboratorio de detección de ransomware sobre expedientes clínicos: FortiGate (perímetro) + Ubuntu/Docker/Wazuh (SOC) + Windows Server con Sysmon/FIM (activo protegido) + Kali Linux (atacante). Ver el detalle completo en [`docs/informe-ejecutivo.md`](./docs/informe-ejecutivo.md).
+Laboratorio de detección de ransomware sobre expedientes clínicos: FortiGate (perímetro) + Ubuntu/Docker/Wazuh (SOC) + Windows Server con Sysmon/FIM (activo protegido) + Kali Linux (atacante). Ver el detalle completo en [`documentos/informe-ejecutivo.md`](./documentos/informe-ejecutivo.md).
 
 ## Comenzando
 
@@ -33,23 +33,23 @@ docker restart docker03-wazuh-wazuh.manager-1
 
 | Documento | Contenido |
 |---|---|
-| [`docs/ficha-reto1.md`](./docs/ficha-reto1.md) | Pregunta esencial, alcance y RACI |
-| [`docs/diagrama-red-criticidad.md`](./docs/diagrama-red-criticidad.md) | Diagrama de red y matriz de criticidad |
-| [`docs/configuracion-reglas.md`](./docs/configuracion-reglas.md) | Estructura del repo, reglas y respuesta activa |
-| [`docs/justificacion-mitre.md`](./docs/justificacion-mitre.md) | Por qué cada regla corresponde a su técnica MITRE ATT&CK |
-| [`docs/playbook.md`](./docs/playbook.md) | Playbook de respuesta a ransomware (NIST SP 800-61) |
-| [`docs/informe-ejecutivo.md`](./docs/informe-ejecutivo.md) | Informe final con los 5 objetivos y evidencia |
-| [`docs/preguntas.md`](./docs/preguntas.md) | Checklist de preparación y preguntas de la defensa, respondidas |
+| [`documentos/ficha-reto1.md`](./documentos/ficha-reto1.md) | Pregunta esencial, alcance y RACI |
+| [`documentos/diagrama-red-criticidad.md`](./documentos/diagrama-red-criticidad.md) | Diagrama de red y matriz de criticidad |
+| [`documentos/configuracion-reglas.md`](./documentos/configuracion-reglas.md) | Estructura del repo, reglas y respuesta activa |
+| [`documentos/justificacion-mitre.md`](./documentos/justificacion-mitre.md) | Por qué cada regla corresponde a su técnica MITRE ATT&CK |
+| [`documentos/playbook.md`](./documentos/playbook.md) | Playbook de respuesta a ransomware (NIST SP 800-61) |
+| [`documentos/informe-ejecutivo.md`](./documentos/informe-ejecutivo.md) | Informe final con los 5 objetivos y evidencia |
+| [`documentos/preguntas.md`](./documentos/preguntas.md) | Checklist de preparación y preguntas de la defensa, respondidas |
 
 ## Objetivos específicos y trazabilidad
 
 | # | Objetivo | Evidencia |
 |---|---|---|
-| 1 | Clasificación de activos por criticidad | [`docs/diagrama-red-criticidad.md`](./docs/diagrama-red-criticidad.md) |
-| 2 | Instrumentación con Sysmon y FIM | [`docs/informe-ejecutivo.md#objetivo-2`](./docs/informe-ejecutivo.md) |
-| 3 | 5 reglas Wazuh (T1110, T1490, T1486), validadas con Hydra desde Kali | [`docs/justificacion-mitre.md`](./docs/justificacion-mitre.md) |
-| 4 | Respuesta activa (`route-null`) + playbook NIST SP 800-61 | [`docs/playbook.md`](./docs/playbook.md) |
-| 5 | Backup y RTO (2.886 s) | [`docs/informe-ejecutivo.md#objetivo-5`](./docs/informe-ejecutivo.md) |
+| 1 | Clasificación de activos por criticidad | [`documentos/diagrama-red-criticidad.md`](./documentos/diagrama-red-criticidad.md) |
+| 2 | Instrumentación con Sysmon y FIM | [`documentos/informe-ejecutivo.md#objetivo-2`](./documentos/informe-ejecutivo.md) |
+| 3 | 5 reglas Wazuh (T1110, T1490, T1486), validadas con Hydra desde Kali | [`documentos/justificacion-mitre.md`](./documentos/justificacion-mitre.md) |
+| 4 | Respuesta activa (`route-null`) + playbook NIST SP 800-61 | [`documentos/playbook.md`](./documentos/playbook.md) |
+| 5 | Backup y RTO (2.886 s) | [`documentos/informe-ejecutivo.md#objetivo-5`](./documentos/informe-ejecutivo.md) |
 
 ## Nivel alcanzado
 
@@ -63,3 +63,14 @@ git add .
 git commit -m "mensaje describiendo el cambio"
 git push
 ```
+
+## Ejecutando las Pruebas (Validación)
+
+El paso a paso completo para reproducir cada detección, con los comandos reales usados en Kali y Windows Server, está en [documentos/validaciones-reto1.md](./documentos/validaciones-reto1.md):
+
+1. **Paso 01:** Verificar el laboratorio en pie (contenedores Wazuh, agente conectado, Sysmon/FIM activos).
+2. **Paso 02:** Confirmar que las 5 reglas (100101-100105) están cargadas en el manager.
+3. **Paso 03:** Simular fuerza bruta RDP desde Kali y validar las reglas 100101/100102 + respuesta activa.
+4. **Paso 04:** Simular borrado de instantáneas (`vssadmin`) y validar la regla 100103.
+5. **Paso 05:** Simular cifrado de archivos en `C:\Expedientes` y validar la regla 100104 (FIM).
+6. **Paso 06:** Medir el RTO de recuperación con `Measure-Command`.

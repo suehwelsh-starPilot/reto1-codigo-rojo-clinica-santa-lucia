@@ -15,7 +15,7 @@ docker exec -it wazuh.manager /var/ossec/bin/agent_control -l
 # Debe listar el agente de WIN-SRV22 como "Active"
 ```
 
-Evidencia: `docs/images/02-docker-ps-wazuh.png`, `docs/images/03-api-connections-wazuh.png`, `docs/images/04-fim-agente-reconectado.png`
+Evidencia: `documentos/images/02-docker-ps-wazuh.png`, `documentos/images/03-api-connections-wazuh.png`, `documentos/images/04-fim-agente-reconectado.png`
 
 ## Paso 02: Confirmar las reglas cargadas
 
@@ -48,7 +48,7 @@ A partir de 5 fallos en 60 segundos debe dispararse la regla 100102 y activarse 
 Get-Content "C:\Program Files (x86)\ossec-agent\active-response\active-responses.log" -Tail 20
 ```
 
-Evidencia: `docs/images/06-document-details-kali.png`, `docs/images/13-extra-alertas-100102-zoom.png`, `docs/images/10-active-response-log.png`
+Evidencia: `documentos/images/06-document-details-kali.png`, `documentos/images/13-extra-alertas-100102-zoom.png`, `documentos/images/10-active-response-log.png`
 
 ## Paso 04: Simular inhibición de recuperación (T1490) y validar 100103
 
@@ -61,7 +61,7 @@ vssadmin delete shadows /all /quiet
 
 Debe dispararse la regla 100103 (nivel 12). Verificar en el dashboard filtrando por `rule.id: 100103`.
 
-Evidencia: `docs/images/07-alerta-100103-vssadmin.png`
+Evidencia: `documentos/images/07-alerta-100103-vssadmin.png`
 
 ## Paso 05: Simular cifrado de archivos (T1486) y validar 100104
 
@@ -74,7 +74,7 @@ Get-ChildItem "C:\Expedientes" -Recurse -File | Rename-Item -NewName { $_.Name +
 
 El FIM debe detectar el cambio sobre `C:\Expedientes` y disparar la regla 100104 (nivel 10). Verificar en el dashboard filtrando por `rule.id: 100104`.
 
-Evidencia: `docs/images/08-alerta-100104-fim.png`, `docs/images/09-archivos-cifrado-sim.png`
+Evidencia: `documentos/images/08-alerta-100104-fim.png`, `documentos/images/09-archivos-cifrado-sim.png`
 
 ## Paso 06: Medir el tiempo de recuperación (RTO)
 
@@ -87,4 +87,4 @@ Measure-Command { Expand-Archive -Path "C:\Backup\Expedientes.zip" -DestinationP
 
 En el laboratorio se midió un RTO de 2.886 segundos.
 
-Evidencia: `docs/images/11-measure-command-rto.png`
+Evidencia: `documentos/images/11-measure-command-rto.png`
