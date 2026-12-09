@@ -1,5 +1,7 @@
 # Informe Final — Reto 1 "Código Rojo" en la Clínica Santa Lucía
 
+**Integrantes:** Sue Welsh (líder), Daniel Arias, Gabriela Fría
+
 *Examen final EID1067, Técnicas de Seguridad Informática I*
 
 ## Resumen ejecutivo
