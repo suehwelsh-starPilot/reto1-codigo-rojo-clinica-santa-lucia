@@ -38,7 +38,7 @@ Detalle completo de cada regla en [configuracion-reglas.md](./configuracion-regl
 
 ```bash
 # En Kali Linux (192.168.171.143), contra el Windows Server (10.10.10.10)
-hydra -l administrator -P /usr/share/wordlists/rockyou.txt rdp://10.10.10.10
+hydra -l administrator -P /usr/share/wordlists/rockyou.txt rdp://192.168.171.148
 ```
 
 A partir de 5 fallos en 60 segundos debe dispararse la regla 100102 y activarse la respuesta activa (`route-null.exe`), bloqueando la IP de origen por 600 segundos. Verificar en el dashboard de Wazuh (Security Events, filtrar por `rule.id: 100102`) y en el log de respuesta activa:
