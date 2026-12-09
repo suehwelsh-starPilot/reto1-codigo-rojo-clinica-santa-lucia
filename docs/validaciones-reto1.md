@@ -1,0 +1,78 @@
+# Validaciones — Reto 1 "Código Rojo"
+
+Guía para reproducir y verificar, en el laboratorio Istmo SOC, que cada regla de detección dispara como se espera.
+
+## Paso 01: Verificar el laboratorio en pie
+
+```bash
+# En Ubuntu (UBU-SOC)
+docker ps
+# Debe mostrar los 3 contenedores de Wazuh (manager, indexer, dashboard) como "Up"
+
+docker exec -it wazuh.manager /var/ossec/bin/agent_control -l
+# Debe listar el agente de WIN-SRV22 como "Active"
+```
+
+Evidencia: `docs/images/02-docker-ps-wazuh.png`, `docs/images/03-api-connections-wazuh.png`, `docs/images/04-fim-agente-reconectado.png`
+
+## Paso 02: Confirmar las reglas cargadas
+
+```bash
+# En el contenedor del manager
+docker exec -it wazuh.manager cat /var/ossec/etc/rules/local_rules.xml
+# Debe mostrar las 5 reglas: 100101, 100102, 100103, 100104, 100105
+
+docker exec -it wazuh.manager /var/ossec/bin/wazuh-control status
+# Confirma que wazuh-analysisd está corriendo (es el que aplica las reglas)
+```
+
+Detalle completo de cada regla en [configuracion-reglas.md](./configuracion-reglas.md).
+
+## Paso 03: Simular fuerza bruta RDP (T1110) y validar 100101/100102
+
+```bash
+# En Kali Linux (192.168.171.143), contra el Windows Server (10.10.10.10)
+hydra -l administrator -P /usr/share/wordlists/rockyou.txt rdp://10.10.10.10
+```
+
+A partir de 5 fallos en 60 segundos debe dispararse la regla 100102 y activarse la respuesta activa (`route-null.exe`), bloqueando la IP de origen por 600 segundos. Verificar en el dashboard de Wazuh (Security Events, filtrar por `rule.id: 100102`) y en el log de respuesta activa:
+
+```powershell
+# En el Windows Server
+Get-Content "C:\Program Files (x86)\ossec-agent\active-response\active-responses.log" -Tail 20
+```
+
+Evidencia: `docs/images/06-document-details-kali.png`, `docs/images/13-extra-alertas-100102-zoom.png`, `docs/images/10-active-response-log.png`
+
+## Paso 04: Simular inhibición de recuperación (T1490) y validar 100103
+
+```powershell
+# En el Windows Server, como administrador
+vssadmin delete shadows /all /quiet
+```
+
+Debe dispararse la regla 100103 (nivel 12). Verificar en el dashboard filtrando por `rule.id: 100103`.
+
+Evidencia: `docs/images/07-alerta-100103-vssadmin.png`
+
+## Paso 05: Simular cifrado de archivos (T1486) y validar 100104
+
+```powershell
+# En el Windows Server
+Get-ChildItem "C:\Expedientes" -Recurse -File | Rename-Item -NewName { $_.Name + ".locked" }
+```
+
+El FIM debe detectar el cambio sobre `C:\Expedientes` y disparar la regla 100104 (nivel 10). Verificar en el dashboard filtrando por `rule.id: 100104`.
+
+Evidencia: `docs/images/08-alerta-100104-fim.png`, `docs/images/09-archivos-cifrado-sim.png`
+
+## Paso 06: Medir el tiempo de recuperación (RTO)
+
+```powershell
+# En el Windows Server, restaurando desde el respaldo
+Measure-Command { Expand-Archive -Path "C:\Backup\Expedientes.zip" -DestinationPath "C:\Expedientes_Restaurado" }
+```
+
+En el laboratorio se midió un RTO de 2.886 segundos.
+
+Evidencia: `docs/images/11-measure-command-rto.png`
