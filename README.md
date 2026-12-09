@@ -40,7 +40,7 @@ docker restart docker03-wazuh-wazuh.manager-1
 | [`docs/justificacion-mitre.md`](./docs/justificacion-mitre.md) | Por qué cada regla corresponde a su técnica MITRE ATT&CK |
 | [`docs/playbook.md`](./docs/playbook.md) | Playbook de respuesta a ransomware (NIST SP 800-61) |
 | [`docs/informe-ejecutivo.md`](./docs/informe-ejecutivo.md) | Informe final con los 5 objetivos y evidencia |
-| [`docs/defensa-en-vivo.md`](./docs/defensa-en-vivo.md) | Checklist de preparación y preguntas de la defensa, respondidas |
+| [`docs/preguntas.md`](./docs/preguntas.md) | Checklist de preparación y preguntas de la defensa, respondidas |
 
 ## Objetivos específicos y trazabilidad
 
