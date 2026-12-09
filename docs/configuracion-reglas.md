@@ -1,31 +1,4 @@
-# Repositorio Git — Istmo SOC
-
-## Estructura de carpetas
-
-```
-~/istmo-soc/
-├── README.md
-├── docker01-dvwa/
-│   └── docker-compose.yml
-├── docker02-modsecurity/
-│   └── docker-compose.yml        # owasp/modsecurity-crs:nginx, paranoia 1
-├── docker03-wazuh/
-│   └── docker-compose.yml        # Wazuh 4.14.7 single-node (manager, indexer, dashboard)
-├── docker04-suricata/
-│   └── docker-compose.yml
-├── config/
-│   └── local_rules.xml           # reglas 100101-100105
-└── docs/
-    ├── entregables-reto1.md
-    ├── ficha-reto1.md
-    ├── diagrama-red-criticidad.md
-    ├── repositorio-git.md
-    ├── justificacion-mitre.md
-    ├── playbook.md
-    ├── informe-ejecutivo.md
-    ├── defensa-en-vivo.md
-    └── images/
-```
+# Configuración de Reglas — Istmo SOC
 
 Red Docker compartida entre contenedores: `istmo-net`.
 
@@ -39,7 +12,7 @@ Red Docker compartida entre contenedores: `istmo-net`.
 | 100104 | 10 | T1486 | Cambio de integridad en `C:\Expedientes` (FIM) | Observa el efecto del cifrado/renombrado sobre el activo de mayor criticidad (Objetivo 1) |
 | 100105 | 11 | T1486 | Comando PowerShell sospechoso (Base64/Rename-Item) | Busca el mecanismo (scripting) que produce el efecto que detecta la 100104 |
 
-> El razonamiento completo de por qué cada técnica MITRE aplica a cada regla está en [`justificacion-mitre.md`](./justificacion-mitre.md).
+> El razonamiento completo de por qué cada técnica MITRE aplica a cada regla está en [justificacion-mitre.md](./justificacion-mitre.md).
 
 ## Respuesta activa
 
@@ -52,13 +25,4 @@ Configurada en `ossec.conf` del manager, vinculada a la regla 100102 (el punto m
   <rules_id>100102</rules_id>
   <timeout>600</timeout>
 </active-response>
-```
-
-## Cómo subir el repositorio
-
-```bash
-cd ~/istmo-soc
-git add .
-git commit -m "Agrega documentación del Reto 1"
-git push
 ```

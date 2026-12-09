@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Ficha del reto (pregunta esencial, alcance, RACI) | ✅ Hecho | [`ficha-reto1.md`](./ficha-reto1.md) |
 | 2 | Diagrama de red e inventario con matriz de criticidad | ✅ Hecho | [`diagrama-red-criticidad.md`](./diagrama-red-criticidad.md) |
-| 3 | Repositorio Git (docker-compose, reglas, configuraciones, scripts) | 🔄 En progreso | [`repositorio-git.md`](./repositorio-git.md) |
+| 3 | Configuración de Reglas (docker-compose, reglas, configuraciones, scripts) | 🔄 En progreso | [`configuracion-reglas.md`](./configuracion-reglas.md) |
 | 5 | Plan de Respuesta a Incidentes y playbook | ✅ Hecho | [`playbook.md`](./playbook.md) |
 | 8 | Informe ejecutivo, evidencia y lecciones aprendidas | ✅ Hecho | [`informe-ejecutivo.md`](./informe-ejecutivo.md) |
 | 11 | Preguntas (20 min + preguntas) | ⬜ Pendiente | [`preguntas.md`](./preguntas.md) |

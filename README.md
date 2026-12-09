@@ -36,7 +36,7 @@ docker restart docker03-wazuh-wazuh.manager-1
 | [`docs/entregables-reto1.md`](./docs/entregables-reto1.md) | Índice de entregables y su estado |
 | [`docs/ficha-reto1.md`](./docs/ficha-reto1.md) | Pregunta esencial, alcance y RACI |
 | [`docs/diagrama-red-criticidad.md`](./docs/diagrama-red-criticidad.md) | Diagrama de red y matriz de criticidad |
-| [`docs/repositorio-git.md`](./docs/repositorio-git.md) | Estructura del repo, reglas y respuesta activa |
+| [`docs/configuracion-reglas.md`](./docs/configuracion-reglas.md) | Estructura del repo, reglas y respuesta activa |
 | [`docs/justificacion-mitre.md`](./docs/justificacion-mitre.md) | Por qué cada regla corresponde a su técnica MITRE ATT&CK |
 | [`docs/playbook.md`](./docs/playbook.md) | Playbook de respuesta a ransomware (NIST SP 800-61) |
 | [`docs/informe-ejecutivo.md`](./docs/informe-ejecutivo.md) | Informe final con los 5 objetivos y evidencia |
