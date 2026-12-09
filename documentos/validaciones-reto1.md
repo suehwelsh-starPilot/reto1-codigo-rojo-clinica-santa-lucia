@@ -11,7 +11,7 @@ Guía para reproducir y verificar, en el laboratorio Istmo SOC, que cada regla d
 docker ps
 # Debe mostrar los 3 contenedores de Wazuh (manager, indexer, dashboard) como "Up"
 
-docker exec -it wazuh.manager /var/ossec/bin/agent_control -l
+docker exec -it docker03-wazuh-wazuh.manager-1 /var/ossec/bin/agent_control -l
 # Debe listar el agente de WIN-SRV22 como "Active"
 ```
 
@@ -23,10 +23,10 @@ Evidencia: `documentos/images/02-docker-ps-wazuh.png`, `documentos/images/03-api
 
 ```bash
 # En el contenedor del manager
-docker exec -it wazuh.manager cat /var/ossec/etc/rules/local_rules.xml
+docker exec -it docker03-wazuh-wazuh.manager-1 cat /var/ossec/etc/rules/local_rules.xml
 # Debe mostrar las 5 reglas: 100101, 100102, 100103, 100104, 100105
 
-docker exec -it wazuh.manager /var/ossec/bin/wazuh-control status
+docker exec -it docker03-wazuh-wazuh.manager-1 /var/ossec/bin/wazuh-control status
 # Confirma que wazuh-analysisd está corriendo (es el que aplica las reglas)
 ```
 

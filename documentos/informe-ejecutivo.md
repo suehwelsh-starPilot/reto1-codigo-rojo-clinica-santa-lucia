@@ -130,6 +130,43 @@ La validación no se quedó en pruebas locales: se publicó el RDP del Windows a
 - **Regla 100104 no disparaba:** un bug de escape de barras invertidas en el XML/PCRE2 del campo `syscheck.path` impedía el match; se resolvió reescribiendo la regla sobre el campo `file` con un patrón más simple.
 - **Active response con el ejecutable equivocado:** la configuración apuntaba a `route-null.cmd`, que no existe en el agente (solo `route-null.exe`); se corrigió y se confirmó el disparo en el log.
 
+## Alcance de Excelencia
+
+Ademas de cumplir el alcance minimo exigido por la ficha del reto, el equipo implemento los tres elementos adicionales del nivel de excelencia.
+
+### Integracion de Windows Defender con Wazuh
+
+Se agrego el canal de eventos `Microsoft-Windows-Windows Defender/Operational` a la configuracion del agente de Wazuh en el Windows Server, de forma que las detecciones del antivirus nativo de Windows tambien lleguen al SIEM. Para validarlo, se descargo el archivo de prueba EICAR (una cadena estandar de la industria para probar antivirus, no es malware real), que Windows Defender bloqueo de inmediato.
+
+![Windows Defender detecta el EICAR](./images/14-defender-eicar-threat-found.png)
+
+El mismo evento quedo registrado en el Visor de Eventos de Windows (Event ID 1116) y llego a Wazuh clasificado como la alerta `rule.id 62123`, nivel 12 ("Antimalware platform detected potentially unwanted software").
+
+![Evento 1116 en el Visor de Eventos](./images/15-defender-event-viewer-1116.png)
+![Detalle de la alerta 62123 en Wazuh](./images/16-defender-document-details-62123.png)
+![Alerta 62123 en la lista de eventos de Wazuh](./images/17-defender-wazuh-hit-62123.png)
+
+### Tablero personalizado en el Dashboard de Wazuh
+
+Se construyo un tablero propio en el Dashboard de Wazuh con tres visualizaciones: un grafico de barras con las 10 reglas mas frecuentes, un grafico de pastel con la distribucion de alertas por categoria (`rule.groups`), y una linea de tiempo que muestra el pico de alertas durante el ataque simulado.
+
+![Barras: Top 10 alertas por regla](./images/18-tablero-barras-top10.png)
+![Pastel: alertas por categoria](./images/19-tablero-pastel-categorias.png)
+![Linea de tiempo del ataque](./images/20-tablero-linea-tiempo.png)
+![Tablero completo](./images/21-tablero-completo.png)
+
+### Validacion con Atomic Red Team
+
+Para confirmar que la deteccion no depende unicamente de los comandos manuales usados durante las pruebas, se instalo el framework Invoke-AtomicRedTeam y se ejecuto la prueba estandarizada T1490-1 "Windows - Delete Volume Shadow Copies", correspondiente a la misma tecnica MITRE ATT&CK (T1490) que ya cubre la regla 100103.
+
+![Lista de pruebas disponibles para T1490](./images/22-atomicredteam-lista-tests-t1490.png)
+![Instalacion de Invoke-AtomicRedTeam completada](./images/23-atomicredteam-instalacion.png)
+![Ejecucion de la prueba T1490-1](./images/24-atomicredteam-t1490-1-ejecutado.png)
+
+La ejecucion estandarizada disparo la misma regla, confirmando la deteccion:
+
+![Regla 100103 disparada por Atomic Red Team](./images/25-atomicredteam-100103-detectado.png)
+
 ## Conclusión
 
 Los 5 objetivos específicos del Reto 1 se cumplieron con evidencia real capturada en cada etapa: clasificación de activos, instrumentación, detección validada con un ataque externo genuino, respuesta automatizada documentada en un playbook, y una recuperación medida. El laboratorio Istmo SOC demuestra el ciclo completo de un caso de ransomware — desde el reconocimiento del activo crítico hasta la recuperación — sobre una arquitectura de cuatro máquinas separadas por un perímetro FortiGate.
