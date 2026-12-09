@@ -1,8 +1,10 @@
 # Validaciones — Reto 1 "Código Rojo"
 
-Guía para reproducir y verificar, en el laboratorio Istmo SOC, que cada regla de detección dispara como se espera.
+Guía para reproducir y verificar, en el laboratorio Istmo SOC, que cada regla de detección dispara como se espera. Cada paso indica qué objetivo del reto está comprobando.
 
 ## Paso 01: Verificar el laboratorio en pie
+
+**Objetivos que valida:** Objetivo 1 (protección del activo crítico, `C:\Expedientes`, con el laboratorio operativo) y Objetivo 2 (Sysmon + FIM activos).
 
 ```bash
 # En Ubuntu (UBU-SOC)
@@ -17,6 +19,8 @@ Evidencia: `docs/images/02-docker-ps-wazuh.png`, `docs/images/03-api-connections
 
 ## Paso 02: Confirmar las reglas cargadas
 
+**Objetivo que valida:** Objetivo 3 (reglas de detección basadas en MITRE ATT&CK).
+
 ```bash
 # En el contenedor del manager
 docker exec -it wazuh.manager cat /var/ossec/etc/rules/local_rules.xml
@@ -29,6 +33,8 @@ docker exec -it wazuh.manager /var/ossec/bin/wazuh-control status
 Detalle completo de cada regla en [configuracion-reglas.md](./configuracion-reglas.md).
 
 ## Paso 03: Simular fuerza bruta RDP (T1110) y validar 100101/100102
+
+**Objetivos que valida:** Objetivo 3 (detección vía reglas 100101/100102) y Objetivo 4 (respuesta activa automática).
 
 ```bash
 # En Kali Linux (192.168.171.143), contra el Windows Server (10.10.10.10)
@@ -46,6 +52,8 @@ Evidencia: `docs/images/06-document-details-kali.png`, `docs/images/13-extra-ale
 
 ## Paso 04: Simular inhibición de recuperación (T1490) y validar 100103
 
+**Objetivo que valida:** Objetivo 3 (detección del paso de la cadena de ataque que impide restaurar antes de cifrar).
+
 ```powershell
 # En el Windows Server, como administrador
 vssadmin delete shadows /all /quiet
@@ -57,6 +65,8 @@ Evidencia: `docs/images/07-alerta-100103-vssadmin.png`
 
 ## Paso 05: Simular cifrado de archivos (T1486) y validar 100104
 
+**Objetivos que valida:** Objetivo 1 (el activo protegido, `C:\Expedientes`, es el que se vigila) y Objetivo 3 (detección vía FIM, regla 100104).
+
 ```powershell
 # En el Windows Server
 Get-ChildItem "C:\Expedientes" -Recurse -File | Rename-Item -NewName { $_.Name + ".locked" }
@@ -67,6 +77,8 @@ El FIM debe detectar el cambio sobre `C:\Expedientes` y disparar la regla 100104
 Evidencia: `docs/images/08-alerta-100104-fim.png`, `docs/images/09-archivos-cifrado-sim.png`
 
 ## Paso 06: Medir el tiempo de recuperación (RTO)
+
+**Objetivo que valida:** Objetivo 5 (medición del tiempo de recuperación).
 
 ```powershell
 # En el Windows Server, restaurando desde el respaldo
