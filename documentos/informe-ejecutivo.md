@@ -11,6 +11,8 @@ Informe técnico de implementación y evidencias
 
 **Integrantes:** Sue Welsh (líder), Daniel Arias, Gabriela Fría
 
+**Docente:** Juan Pablo Zelayandia
+
 *Examen final EID1067, Técnicas de Seguridad Informática I*
 
 ## Resumen ejecutivo
