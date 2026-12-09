@@ -13,4 +13,3 @@
 
 **Leyenda:** ✅ Hecho · 🔄 En progreso / parcial · ⬜ Pendiente
 
-> El video de evidencias (ítem 10) se graba aparte y se sube directamente a GitHub/Classroom como archivo de video; no tiene un `.md` propio.
