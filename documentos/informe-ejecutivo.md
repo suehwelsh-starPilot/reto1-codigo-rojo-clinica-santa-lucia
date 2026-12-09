@@ -1,5 +1,14 @@
 # Informe Final — Reto 1 "Código Rojo" en la Clínica Santa Lucía
 
+
+EID1067 – Técnicas de Seguridad Informática I
+
+Reto 1: "Código Rojo" en la Clínica Santa Lucía
+
+Detección y contención de ransomware — Istmo SOC
+
+Informe técnico de implementación y evidencias
+
 **Integrantes:** Sue Welsh (líder), Daniel Arias, Gabriela Fría
 
 *Examen final EID1067, Técnicas de Seguridad Informática I*
