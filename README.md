@@ -73,4 +73,4 @@ El paso a paso completo para reproducir cada detección, con los comandos reales
 3. **Paso 03:** Simular fuerza bruta RDP desde Kali y validar las reglas 100101/100102 + respuesta activa.
 4. **Paso 04:** Simular borrado de instantáneas (`vssadmin`) y validar la regla 100103.
 5. **Paso 05:** Simular cifrado de archivos en `C:\Expedientes` y validar la regla 100104 (FIM).
-6. **Paso 06:** Medir el RTO de recuperación con `Measure-Command`.
+6. **Paso 06:** Medir el RTO de recuperación con `Measure-Command`. 
