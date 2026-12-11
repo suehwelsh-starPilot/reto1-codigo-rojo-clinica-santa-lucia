@@ -24,7 +24,7 @@ Evidencia: `documentos/images/02-docker-ps-wazuh.png`, `documentos/images/03-api
 ```bash
 # En el contenedor del manager
 docker exec -it docker03-wazuh-wazuh.manager-1 cat /var/ossec/etc/rules/local_rules.xml
-# Debe mostrar las 5 reglas: 100101, 100102, 100103, 100104, 100105
+# Debe mostrar las 3 reglas que exige el reto: 100102 (fuerza bruta RDP), 100103 (vssadmin/inhibicion de recuperacion), 100104 (cifrado de archivos via FIM). Las reglas 100101 y 100105 son de apoyo, no las exigidas por la ficha.
 
 docker exec -it docker03-wazuh-wazuh.manager-1 /var/ossec/bin/wazuh-control status
 # Confirma que wazuh-analysisd está corriendo (es el que aplica las reglas)
@@ -82,9 +82,23 @@ Evidencia: `documentos/images/08-alerta-100104-fim.png`, `documentos/images/09-a
 
 ```powershell
 # En el Windows Server, restaurando desde el respaldo
-Measure-Command { Expand-Archive -Path "C:\Backup\Expedientes.zip" -DestinationPath "C:\Expedientes_Restaurado" }
+$backup = Get-ChildItem "C:\Backups\Expedientes_backup_*.zip" | Select-Object -First 1 -ExpandProperty FullName
+Measure-Command { Expand-Archive -Path $backup -DestinationPath "C:\Expedientes" -Force }
 ```
 
-En el laboratorio se midió un RTO de 2.886 segundos.
+En el laboratorio se midió un RTO de 1.28 segundos.
 
 Evidencia: `documentos/images/11-measure-command-rto.png`
+
+## Paso 07: Validar el Alcance de Excelencia
+
+**Objetivo que valida:** Alcance de Excelencia (Windows Defender integrado con Wazuh, tablero personalizado, y validación con Atomic Red Team).
+
+### Windows Defender integrado con Wazuh
+
+```powershell
+# En el Windows Server
+Invoke-WebRequest -Uri "https://secure.eicar.org/eicar.com.txt" -OutFile "C:\Users\Public\eicar.com.txt"
+```
+
+Windows Defender debe bloquear el archivo de inmediato ("Threats found"). Verificar en el dashboard de Wazuh filtrando por:
